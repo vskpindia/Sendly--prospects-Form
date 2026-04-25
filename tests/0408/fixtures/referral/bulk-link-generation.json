@@ -1,0 +1,49 @@
+{
+  "scenario": "referral.bulk-link-generation",
+  "seed": "base-client",
+  "prospects": [],
+  "referrers": [
+    {
+      "customerId": "CUST-R01",
+      "firstName": "Alice",
+      "lastName": "Ref",
+      "email": "alice@example.com",
+      "referralToken": "",
+      "internalSecureId": "",
+      "referralLink": "",
+      "qrDriveLink": "",
+      "linkGenerated": false,
+      "qrGenerated": false,
+      "welcomeEmailSent": false,
+      "status": "New"
+    },
+    {
+      "customerId": "CUST-R02",
+      "firstName": "Bob",
+      "lastName": "Ref",
+      "email": "bob@example.com",
+      "referralToken": "",
+      "internalSecureId": "",
+      "referralLink": "",
+      "qrDriveLink": "",
+      "linkGenerated": false,
+      "qrGenerated": false,
+      "welcomeEmailSent": false,
+      "status": "New"
+    },
+    {
+      "customerId": "CUST-R03",
+      "firstName": "Carol",
+      "lastName": "Ref",
+      "email": "carol@example.com",
+      "referralToken": "",
+      "internalSecureId": "",
+      "referralLink": "",
+      "qrDriveLink": "",
+      "linkGenerated": false,
+      "qrGenerated": false,
+      "welcomeEmailSent": false,
+      "status": "New"
+    }
+  ]
+}

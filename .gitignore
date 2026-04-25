@@ -1,0 +1,26 @@
+node_modules/
+.pnpm-store/
+.next/
+.vitest-tmp/
+.vitest-tmp-debug/
+coverage/
+test-results/
+playwright-report/
+artifacts/0408/*
+!artifacts/0408/.gitkeep
+scripts/testing/live-sandbox.config.json
+
+# secrets
+.env.local
+.env*.local
+creds_json.json
+creds_json*.json
+
+# Claude Code local settings
+.claude/
+
+.vercel
+.env*.local
+
+docs/testing/live-integration-test-plan.md
+docs/testing/0408-sandbox-bootstrap-runbook.md

@@ -1,0 +1,9 @@
+{
+  "scenario": "trigger.multi-client-trigger-dispatch",
+  "seed": "base-client",
+  "scriptProperties": {
+    "TRIGGER_CLIENT_ID_client_0408": "client-0408"
+  },
+  "referrers": [],
+  "prospects": []
+}

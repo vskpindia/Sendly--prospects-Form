@@ -1,0 +1,3 @@
+{
+  "buildCommand": "cd ../.. && pnpm install --prod=false && pnpm --filter web build"
+}

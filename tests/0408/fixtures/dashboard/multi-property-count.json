@@ -1,0 +1,47 @@
+{
+  "scenario": "dashboard.multi-property-count",
+  "seed": "base-client",
+  "referrers": [
+    {
+      "customerId": "CUST-001",
+      "firstName": "Ava",
+      "lastName": "Stone",
+      "email": "ava@example.com",
+      "referralToken": "TOKEN1234",
+      "internalSecureId": "SECURE-001",
+      "referralLink": "https://referrals.example.com/?ref=TOKEN1234",
+      "linkGenerated": true,
+      "status": "Invited"
+    }
+  ],
+  "prospects": [
+    {
+      "submissionId": "SUB-MULTI01",
+      "receivedAt": "2026-04-10T10:00:00.000Z",
+      "referralToken": "TOKEN1234",
+      "refCustomerId": "CUST-001",
+      "firstName": "Jordan",
+      "lastName": "Lee",
+      "email": "jordan@example.com",
+      "phone": "5552223333",
+      "propertyAddress": "9 Elm St",
+      "status": "Submitted",
+      "propertyType": "Primary",
+      "propertyIndex": 1
+    },
+    {
+      "submissionId": "SUB-MULTI01",
+      "receivedAt": "2026-04-10T10:00:00.000Z",
+      "referralToken": "TOKEN1234",
+      "refCustomerId": "CUST-001",
+      "firstName": "Jordan",
+      "lastName": "Lee",
+      "email": "jordan@example.com",
+      "phone": "5552223333",
+      "propertyAddress": "11 Oak Ave",
+      "status": "Submitted",
+      "propertyType": "Additional",
+      "propertyIndex": 2
+    }
+  ]
+}

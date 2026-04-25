@@ -1,0 +1,38 @@
+{
+  "scenario": "referral.bulk-link-generation-partial-timeout",
+  "seed": "base-client",
+  "scriptProperties": {
+    "BATCH_TIME_BUDGET_MS": "-1"
+  },
+  "prospects": [],
+  "referrers": [
+    {
+      "customerId": "CUST-RT01",
+      "firstName": "Tina",
+      "lastName": "Timeout",
+      "email": "tina@example.com",
+      "referralToken": "",
+      "internalSecureId": "",
+      "referralLink": "",
+      "qrDriveLink": "",
+      "linkGenerated": false,
+      "qrGenerated": false,
+      "welcomeEmailSent": false,
+      "status": "New"
+    },
+    {
+      "customerId": "CUST-RT02",
+      "firstName": "Tom",
+      "lastName": "Timeout",
+      "email": "tom@example.com",
+      "referralToken": "",
+      "internalSecureId": "",
+      "referralLink": "",
+      "qrDriveLink": "",
+      "linkGenerated": false,
+      "qrGenerated": false,
+      "welcomeEmailSent": false,
+      "status": "New"
+    }
+  ]
+}

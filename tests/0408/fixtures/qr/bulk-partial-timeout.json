@@ -1,0 +1,38 @@
+{
+  "scenario": "qr.bulk-partial-timeout",
+  "seed": "base-client",
+  "scriptProperties": {
+    "BATCH_TIME_BUDGET_MS": "-1"
+  },
+  "prospects": [],
+  "referrers": [
+    {
+      "customerId": "CUST-QT01",
+      "firstName": "Quincy",
+      "lastName": "Timeout",
+      "email": "quincy@example.com",
+      "referralToken": "QTOKEN01",
+      "internalSecureId": "SECURE-QT01",
+      "referralLink": "https://referrals.example.com/?ref=QTOKEN01",
+      "qrDriveLink": "",
+      "linkGenerated": true,
+      "qrGenerated": false,
+      "welcomeEmailSent": false,
+      "status": "Invited"
+    },
+    {
+      "customerId": "CUST-QT02",
+      "firstName": "Quinn",
+      "lastName": "Timeout",
+      "email": "quinn@example.com",
+      "referralToken": "QTOKEN02",
+      "internalSecureId": "SECURE-QT02",
+      "referralLink": "https://referrals.example.com/?ref=QTOKEN02",
+      "qrDriveLink": "",
+      "linkGenerated": true,
+      "qrGenerated": false,
+      "welcomeEmailSent": false,
+      "status": "Invited"
+    }
+  ]
+}

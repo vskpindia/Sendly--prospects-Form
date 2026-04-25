@@ -1,0 +1,25 @@
+{
+  "scenario": "admin.paused-menu",
+  "seed": "base-client",
+  "useCurrentAdminEmail": true,
+  "client": {
+    "lifecycleStatus": "Paused"
+  },
+  "sessionEmail": "admin@example.com",
+  "referrers": [
+    {
+      "customerId": "CUST-PAUSE-01",
+      "firstName": "Pia",
+      "lastName": "Pause",
+      "email": "pia@example.com",
+      "referralToken": "PAUSE001",
+      "internalSecureId": "SEC-PAUSE-01",
+      "referralLink": "https://referrals.example.com/?ref=PAUSE001",
+      "linkGenerated": true,
+      "qrGenerated": true,
+      "welcomeEmailSent": false,
+      "status": "Invited"
+    }
+  ],
+  "prospects": []
+}

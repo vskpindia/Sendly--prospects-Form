@@ -1,0 +1,18 @@
+{
+  "scenario": "token-index.cache-miss-rebuild",
+  "seed": "base-client",
+  "prospects": [],
+  "referrers": [
+    {
+      "customerId": "CUST-001",
+      "firstName": "Ava",
+      "lastName": "Stone",
+      "email": "ava@example.com",
+      "referralToken": "TOKEN1234",
+      "internalSecureId": "SECURE-001",
+      "referralLink": "https://referrals.example.com/?ref=TOKEN1234",
+      "linkGenerated": true,
+      "status": "Active"
+    }
+  ]
+}

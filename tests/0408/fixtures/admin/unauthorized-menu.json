@@ -1,0 +1,5 @@
+{
+  "scenario": "admin.unauthorized-menu",
+  "seed": "base-client",
+  "sessionEmail": "not-an-admin@example.com"
+}

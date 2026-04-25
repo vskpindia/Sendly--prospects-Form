@@ -1,0 +1,23 @@
+{
+  "keyId": "web-v1",
+  "secret": "sendly-phase-c-test-secret",
+  "validTimestamp": "2026-04-11T14:22:00.000Z",
+  "validNonce": "123e4567-e89b-12d3-a456-426614174000",
+  "basePayload": {
+    "referralToken": "TOKEN1234",
+    "challengeToken": "turnstile-pass-token",
+    "idempotencyKey": "idem-shared-001",
+    "sourceIpHash": "ip-hash-shared-001",
+    "requestFingerprint": "fp-shared-001",
+    "name": "Jordan Lee",
+    "email": "Jordan@example.com",
+    "phone": "(555) 222-3333",
+    "mailingAddress": "55 Market St",
+    "propertyAddress": "9 Elm St",
+    "isPrimaryPropertyProtest": "Yes",
+    "additionalProperties": ["11 Oak Ave", "13 Pine Rd"],
+    "submitterRole": "Owner",
+    "selfReportedReferral": "Neighbor",
+    "termsAgreedAt": "2026-04-11T12:00:00.000Z"
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "scenario": "email.bulk-welcome-with-partial-failure",
+  "seed": "base-client",
+  "prospects": [],
+  "referrers": [
+    {
+      "customerId": "CUST-W01",
+      "firstName": "Valid",
+      "lastName": "One",
+      "email": "sshanto785@gmail.com",
+      "referralToken": "WTOKEN01",
+      "referralLink": "https://referrals.example.com/?ref=WTOKEN01",
+      "linkGenerated": true,
+      "welcomeEmailSent": false,
+      "status": "Invited"
+    },
+    {
+      "customerId": "CUST-W02",
+      "firstName": "Invalid",
+      "lastName": "Email",
+      "email": "not-a-valid-email",
+      "referralToken": "WTOKEN02",
+      "referralLink": "https://referrals.example.com/?ref=WTOKEN02",
+      "linkGenerated": true,
+      "welcomeEmailSent": false,
+      "status": "Invited"
+    },
+    {
+      "customerId": "CUST-W03",
+      "firstName": "Valid",
+      "lastName": "Three",
+      "email": "sshanto785@gmail.com",
+      "referralToken": "WTOKEN03",
+      "referralLink": "https://referrals.example.com/?ref=WTOKEN03",
+      "linkGenerated": true,
+      "welcomeEmailSent": false,
+      "status": "Invited"
+    }
+  ]
+}

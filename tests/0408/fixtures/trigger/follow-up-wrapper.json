@@ -1,0 +1,9 @@
+{
+  "scenario": "trigger.follow-up-wrapper",
+  "seed": "base-client",
+  "scriptProperties": {
+    "TRIGGER_CLIENT_ID": "client-0408"
+  },
+  "prospects": [],
+  "referrers": []
+}

@@ -1,0 +1,29 @@
+{
+  "scenario": "sidebar.get-data-with-kpis",
+  "seed": "base-client",
+  "referrers": [
+    {
+      "customerId": "CUST-S01",
+      "firstName": "Sidebar",
+      "lastName": "Test",
+      "email": "sidebar@example.com",
+      "referralToken": "STOKEN01",
+      "referralLink": "https://referrals.example.com/?ref=STOKEN01",
+      "linkGenerated": true,
+      "welcomeEmailSent": true,
+      "status": "Invited"
+    },
+    {
+      "customerId": "CUST-S02",
+      "firstName": "Sidebar2",
+      "lastName": "Test",
+      "email": "sidebar2@example.com",
+      "referralToken": "STOKEN02",
+      "referralLink": "https://referrals.example.com/?ref=STOKEN02",
+      "linkGenerated": false,
+      "welcomeEmailSent": false,
+      "status": "Invited"
+    }
+  ],
+  "prospects": []
+}

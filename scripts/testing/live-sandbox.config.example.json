@@ -1,0 +1,6 @@
+{
+  "sandboxScriptId": "YOUR_SANDBOX_SCRIPT_ID",
+  "workbookId": "YOUR_SANDBOX_WORKBOOK_ID",
+  "driveFolderId": "YOUR_SANDBOX_DRIVE_FOLDER_ID_FOR_ONBOARDING",
+  "adminEmail": "admin@example.com"
+}

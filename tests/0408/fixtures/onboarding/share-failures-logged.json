@@ -1,0 +1,6 @@
+{
+  "scenario": "onboarding.share-failures-logged",
+  "seed": "base-client",
+  "prospects": [],
+  "referrers": []
+}

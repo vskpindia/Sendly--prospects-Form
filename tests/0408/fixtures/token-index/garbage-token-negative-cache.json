@@ -1,0 +1,6 @@
+{
+  "scenario": "token-index.garbage-token-negative-cache",
+  "seed": "base-client",
+  "prospects": [],
+  "referrers": []
+}

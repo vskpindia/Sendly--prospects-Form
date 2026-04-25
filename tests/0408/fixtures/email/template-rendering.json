@@ -1,0 +1,18 @@
+{
+  "scenario": "email.template-rendering",
+  "seed": "base-client",
+  "prospects": [],
+  "referrers": [
+    {
+      "customerId": "CUST-T01",
+      "firstName": "Template",
+      "lastName": "Test",
+      "email": "template@example.com",
+      "referralToken": "TTOKEN01",
+      "referralLink": "https://referrals.example.com/?ref=TTOKEN01",
+      "linkGenerated": true,
+      "welcomeEmailSent": false,
+      "status": "Invited"
+    }
+  ]
+}

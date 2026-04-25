@@ -1,0 +1,6 @@
+{
+  "scenario": "onboarding.rerun-existing-workspace",
+  "seed": "base-client",
+  "prospects": [],
+  "referrers": []
+}

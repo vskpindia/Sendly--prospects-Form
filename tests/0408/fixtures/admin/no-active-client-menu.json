@@ -1,0 +1,7 @@
+{
+  "scenario": "admin.no-active-client-menu",
+  "seed": "base-client",
+  "scriptProperties": {
+    "CLIENT_ID": ""
+  }
+}

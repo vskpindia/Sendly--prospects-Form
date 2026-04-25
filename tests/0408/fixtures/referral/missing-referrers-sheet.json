@@ -1,0 +1,12 @@
+{
+  "scenario": "referral.missing-referrers-sheet",
+  "seed": "base-client",
+  "prospects": [],
+  "referrers": [],
+  "removeSheets": [
+    {
+      "workbookRole": "MASTER_DATA",
+      "sheetName": "Referrers"
+    }
+  ]
+}

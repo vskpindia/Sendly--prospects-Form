@@ -1,0 +1,6 @@
+{
+  "scenario": "onboarding.full-client-setup",
+  "seed": "base-client",
+  "prospects": [],
+  "referrers": []
+}

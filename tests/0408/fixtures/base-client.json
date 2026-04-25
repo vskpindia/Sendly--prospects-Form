@@ -1,0 +1,10 @@
+{
+  "clientId": "client-0408",
+  "clientName": "Sample Realty",
+  "adminEmail": "admin@example.com",
+  "backupAdminEmails": ["backup@example.com"],
+  "approvedLibraryVersion": "1.0.0",
+  "environment": "sandbox",
+  "featureFlags": ["submissions", "referrals", "admin"],
+  "intakeDomain": "intake.example.com"
+}

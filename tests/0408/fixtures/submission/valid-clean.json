@@ -1,0 +1,11 @@
+{
+  "scenario": "submission.valid-clean",
+  "seed": "base-client",
+  "prospects": [],
+  "referrers": [
+    {
+      "referralToken": "VALIDTOKEN1",
+      "status": "Invited"
+    }
+  ]
+}

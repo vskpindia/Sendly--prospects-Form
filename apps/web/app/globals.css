@@ -1,0 +1,236 @@
+:root {
+  color-scheme: light;
+  --bg: #f5efe6;
+  --panel: #fffaf2;
+  --text: #1f1a17;
+  --muted: #6c6259;
+  --accent: #0f5b5a;
+  --accent-contrast: #f7fffe;
+  --border: rgba(31, 26, 23, 0.12);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  background:
+    radial-gradient(circle at top left, rgba(15, 91, 90, 0.08), transparent 34%),
+    linear-gradient(180deg, #faf5ef 0%, var(--bg) 100%);
+  color: var(--text);
+  font-family: ui-serif, Georgia, "Times New Roman", serif;
+}
+
+a {
+  color: inherit;
+}
+
+main {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 3rem 1.5rem;
+}
+
+.shell {
+  width: min(760px, 100%);
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 28px;
+  padding: 2.5rem;
+  box-shadow: 0 24px 70px rgba(31, 26, 23, 0.08);
+}
+
+.eyebrow {
+  margin: 0 0 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+h1 {
+  margin: 0 0 1rem;
+  font-size: clamp(2.5rem, 5vw, 4.5rem);
+  line-height: 0.95;
+}
+
+p {
+  margin: 0;
+  max-width: 60ch;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.referral-shell {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 3rem 1.5rem;
+}
+
+.referral-card {
+  width: min(680px, 100%);
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 28px;
+  padding: 2rem;
+  box-shadow: 0 24px 70px rgba(31, 26, 23, 0.08);
+}
+
+.referral-form {
+  display: grid;
+  gap: 0.85rem;
+  margin-top: 1.75rem;
+}
+
+.referral-form input,
+.referral-form textarea,
+.referral-form button {
+  font: inherit;
+}
+
+.referral-form input,
+.referral-form textarea {
+  width: 100%;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: #fff;
+  color: var(--text);
+}
+
+.referral-form button {
+  border: 0;
+  border-radius: 999px;
+  padding: 0.95rem 1.25rem;
+  background: var(--accent);
+  color: var(--accent-contrast);
+  cursor: pointer;
+}
+
+.referral-form button:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}
+
+.challenge-field {
+  display: grid;
+  gap: 0.5rem;
+  padding: 1rem;
+  border: 1px dashed rgba(15, 91, 90, 0.35);
+  border-radius: 18px;
+  background: rgba(15, 91, 90, 0.05);
+}
+
+.challenge-copy {
+  font-size: 0.9rem;
+}
+
+.submission-status {
+  margin-top: 1.5rem;
+  padding: 1rem 1.1rem;
+  border-radius: 18px;
+  background: rgba(15, 91, 90, 0.08);
+}
+
+.submission-status.error {
+  margin-top: 0;
+  background: rgba(125, 34, 22, 0.08);
+  color: #7d2216;
+}
+
+.honeypot {
+  position: absolute;
+  left: -9999px;
+}
+
+/* Form Sections */
+.form-section {
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  margin: 0;
+}
+
+.form-section legend {
+  font-weight: 600;
+  padding: 0 0.5rem;
+  color: var(--accent);
+}
+
+.form-section > label,
+.form-section > .radio-label,
+.form-section legend {
+  font-weight: 600;
+  color: var(--text);
+}
+
+.form-section > label:not(.radio-option):not(.checkbox-option):not(.honeypot) {
+  margin-bottom: -0.75rem; /* pull input closer to its label */
+}
+
+/* Radio buttons */
+.radio-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.radio-option {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+  font-weight: 400 !important;
+}
+
+.referral-form input[type="radio"],
+.referral-form input[type="checkbox"] {
+  width: auto;
+  margin: 0;
+}
+
+.checkbox-option {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+}
+
+.additional-properties {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.additional-property-row {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.remove-property-btn {
+  padding: 0 0.5rem !important;
+  border-radius: 50% !important;
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  background: rgba(125, 34, 22, 0.1) !important;
+  color: #7d2216 !important;
+}
+
+.add-property-btn {
+  align-self: flex-start;
+  padding: 0.5rem 1rem !important;
+  background: rgba(15, 91, 90, 0.1) !important;
+  color: var(--accent) !important;
+}

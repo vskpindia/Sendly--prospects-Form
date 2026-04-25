@@ -1,0 +1,21 @@
+{
+  "scenario": "referral.rerun-single-link-generation",
+  "seed": "base-client",
+  "prospects": [],
+  "referrers": [
+    {
+      "customerId": "CUST-R01",
+      "firstName": "Alice",
+      "lastName": "Ref",
+      "email": "alice@example.com",
+      "referralToken": "",
+      "internalSecureId": "",
+      "referralLink": "",
+      "qrDriveLink": "",
+      "linkGenerated": false,
+      "qrGenerated": false,
+      "welcomeEmailSent": false,
+      "status": "New"
+    }
+  ]
+}

@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Google Sans', Arial, sans-serif; }
+  body { background: #F8F8F6; padding: 12px; color: #2C2C2A; }
+  .header { background: #1D9E75; color: white; padding: 12px 16px; border-radius: 10px; margin-bottom: 12px; }
+  .header h2 { font-size: 15px; font-weight: 500; }
+  .header p { font-size: 11px; opacity: 0.85; margin-top: 2px; }
+  .card { background: white; border-radius: 10px; padding: 14px; margin-bottom: 10px; border: 1px solid #E8E6DF; }
+  .card-title { font-size: 11px; color: #888780; font-weight: 500; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 10px; }
+  /* ── Job card ── */
+  .job-type { font-size: 14px; font-weight: 500; color: #2C2C2A; margin-bottom: 4px; }
+  .job-status { display: inline-block; font-size: 11px; font-weight: 500; padding: 2px 10px; border-radius: 99px; margin-bottom: 12px; }
+  .status-running  { background: #E6F1FB; color: #185FA5; }
+  .status-complete { background: #E1F5EE; color: #0F6E56; }
+  .status-error    { background: #FCEBEB; color: #A32D2D; }
+  .status-partial  { background: #FFF3E0; color: #B45309; }
+  .status-idle     { background: #F1EFE8; color: #5F5E5A; }
+  .progress-bar-bg { background: #F1EFE8; border-radius: 99px; height: 8px; margin-bottom: 8px; overflow: hidden; }
+  .progress-bar-fill { height: 8px; border-radius: 99px; background: #1D9E75; transition: width 0.5s ease; }
+  .progress-bar-fill.error { background: #E24B4A; }
+  .stats { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-top: 10px; }
+  .stat { text-align: center; background: #F8F8F6; border-radius: 8px; padding: 8px 4px; }
+  .stat-num { font-size: 18px; font-weight: 500; color: #1D9E75; }
+  .stat-num.err { color: #E24B4A; }
+  .stat-label { font-size: 10px; color: #888780; margin-top: 2px; }
+  .notes { font-size: 11px; color: #888780; margin-top: 8px; line-height: 1.5; font-style: italic; }
+  .pct { font-size: 12px; color: #5F5E5A; text-align: right; margin-bottom: 4px; }
+  /* ── KPI grid ── */
+  .kpi-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .kpi { background: #F8F8F6; border-radius: 8px; padding: 10px; text-align: center; }
+  .kpi-num { font-size: 20px; font-weight: 500; color: #534AB7; }
+  .kpi-label { font-size: 10px; color: #888780; margin-top: 2px; }
+  /* ── Triggers card ── */
+  .trigger-row { display: flex; align-items: center; padding: 7px 0; border-bottom: 1px solid #F1EFE8; }
+  .trigger-row:last-child { border-bottom: none; }
+  .trigger-icon { font-size: 14px; width: 22px; flex-shrink: 0; }
+  .trigger-info { flex: 1; min-width: 0; }
+  .trigger-label { font-size: 12px; font-weight: 500; color: #2C2C2A; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .trigger-schedule { font-size: 10px; color: #888780; margin-top: 1px; }
+  .trigger-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; margin-left: 6px; }
+  .trigger-dot.on  { background: #1D9E75; box-shadow: 0 0 0 2px #d1f5e8; }
+  .trigger-dot.off { background: #C9C7BF; }
+  /* ── Misc ── */
+  .divider { border: none; border-top: 1px solid #F1EFE8; margin: 10px 0; }
+  .refresh-note { font-size: 10px; color: #B4B2A9; text-align: center; margin-top: 8px; }
+  .no-job { text-align: center; padding: 20px; color: #B4B2A9; font-size: 12px; }
+  .no-triggers { text-align: center; padding: 12px; color: #B4B2A9; font-size: 11px; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h2>Sendly Engine</h2>
+  <p id="last-refresh">Loading...</p>
+</div>
+
+<div class="card" id="job-card">
+  <div class="card-title">Current Job</div>
+  <div id="job-content"><div class="no-job">No job running</div></div>
+</div>
+
+<div class="card" id="triggers-card">
+  <div class="card-title">Scheduled Triggers</div>
+  <div id="triggers-content"><div class="no-triggers">Loading...</div></div>
+</div>
+
+<div class="card">
+  <div class="card-title">Quick Stats</div>
+  <div class="kpi-grid" id="kpi-grid">
+    <div class="kpi"><div class="kpi-num" id="kpi-referrers">—</div><div class="kpi-label">Referrers</div></div>
+    <div class="kpi"><div class="kpi-num" id="kpi-links">—</div><div class="kpi-label">Active Links</div></div>
+    <div class="kpi"><div class="kpi-num" id="kpi-prospects">—</div><div class="kpi-label">Prospects</div></div>
+    <div class="kpi"><div class="kpi-num" id="kpi-emails">—</div><div class="kpi-label">Emails Sent</div></div>
+  </div>
+</div>
+
+<div class="refresh-note" id="refresh-note">Refreshing every 5 seconds</div>
+
+<script>
+  var pollInterval = 5000;
+  var timer;
+
+  function formatTime(dateStr) {
+    if (!dateStr) return '—';
+    var d = new Date(dateStr);
+    return d.toLocaleTimeString();
+  }
+
+  function getPct(processed, total) {
+    if (!total || total === 0) return 0;
+    return Math.min(100, Math.round((processed / total) * 100));
+  }
+
+  function renderJob(job) {
+    if (!job || !job.jobId) {
+      document.getElementById('job-content').innerHTML = '<div class="no-job">No active job</div>';
+      return;
+    }
+    var pct = getPct(job.processedRows, job.totalRows);
+    var statusKey = (job.status || 'idle').toLowerCase();
+    var statusClass = 'status-' + statusKey;
+    var fillClass = job.status === 'Error' ? 'error' : '';
+    document.getElementById('job-content').innerHTML =
+      '<div class="job-type">' + (job.jobType || '—') + '</div>' +
+      '<span class="job-status ' + statusClass + '">' + (job.status || '—') + '</span>' +
+      '<div class="pct">' + pct + '%</div>' +
+      '<div class="progress-bar-bg"><div class="progress-bar-fill ' + fillClass + '" style="width:' + pct + '%"></div></div>' +
+      '<div class="stats">' +
+        '<div class="stat"><div class="stat-num">' + (job.processedRows || 0) + '</div><div class="stat-label">Processed</div></div>' +
+        '<div class="stat"><div class="stat-num">' + (job.skippedRows || 0) + '</div><div class="stat-label">Skipped</div></div>' +
+        '<div class="stat"><div class="stat-num err">' + (job.errors || 0) + '</div><div class="stat-label">Errors</div></div>' +
+      '</div>' +
+      '<div class="notes">' + (job.notes || '') + '</div>' +
+      '<hr class="divider">' +
+      '<div style="font-size:10px;color:#B4B2A9">Started: ' + formatTime(job.startedAt) + ' &nbsp;|&nbsp; Updated: ' + formatTime(job.updatedAt) + '</div>';
+  }
+
+  var ICON_MAP = {
+    key: '🔑', link: '🔗', qr: '📷', email: '✉️', bell: '🔔', backup: '💾'
+  };
+
+  function renderTriggers(triggers) {
+    var el = document.getElementById('triggers-content');
+    if (!triggers || triggers.length === 0) {
+      el.innerHTML = '<div class="no-triggers">No triggers data available</div>';
+      return;
+    }
+    var html = '';
+    triggers.forEach(function(t) {
+      var dotClass = t.installed ? 'on' : 'off';
+      var icon = ICON_MAP[t.icon] || '⏰';
+      html +=
+        '<div class="trigger-row">' +
+          '<span class="trigger-icon">' + icon + '</span>' +
+          '<div class="trigger-info">' +
+            '<div class="trigger-label">' + t.label + '</div>' +
+            '<div class="trigger-schedule">' + t.schedule + '</div>' +
+          '</div>' +
+          '<div class="trigger-dot ' + dotClass + '" title="' + (t.installed ? 'Installed' : 'Not installed') + '"></div>' +
+        '</div>';
+    });
+    el.innerHTML = html;
+  }
+
+  function renderKpis(kpis) {
+    if (!kpis) return;
+    document.getElementById('kpi-referrers').textContent = kpis.totalReferrers || 0;
+    document.getElementById('kpi-links').textContent = kpis.activeLinks || 0;
+    document.getElementById('kpi-prospects').textContent = kpis.totalProspects || 0;
+    document.getElementById('kpi-emails').textContent = kpis.emailsSent || 0;
+  }
+
+  function refresh() {
+    document.getElementById('last-refresh').textContent = 'Updated: ' + new Date().toLocaleTimeString();
+    google.script.run
+      .withSuccessHandler(function(data) {
+        if (data) {
+          renderJob(data.job);
+          renderTriggers(data.triggers);
+          renderKpis(data.kpis);
+        }
+      })
+      .withFailureHandler(function(err) {
+        document.getElementById('refresh-note').textContent = 'Error: ' + err.message;
+      })
+      .getSidebarData();
+    timer = setTimeout(refresh, pollInterval);
+  }
+
+  refresh();
+</script>
+</body>
+</html>

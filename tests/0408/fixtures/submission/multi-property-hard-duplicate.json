@@ -1,0 +1,41 @@
+{
+  "scenario": "submission.multi-property-hard-duplicate",
+  "seed": "base-client",
+  "referrers": [
+    {
+      "customerId": "CUST-001",
+      "firstName": "Ava",
+      "lastName": "Stone",
+      "email": "ava@example.com",
+      "referralToken": "TOKEN1234",
+      "internalSecureId": "SECURE-001",
+      "referralLink": "https://referrals.example.com/?ref=TOKEN1234",
+      "linkGenerated": true,
+      "status": "Active"
+    }
+  ],
+  "prospects": [
+    {
+      "submissionId": "SUB-OLD-001",
+      "receivedAt": "2026-04-09T10:00:00.000Z",
+      "referralToken": "TOKEN1234",
+      "email": "duplicate@example.com",
+      "phone": "5551112222",
+      "firstName": "Existing",
+      "lastName": "Prospect",
+      "propertyAddress": "1 Existing St",
+      "status": "Submitted",
+      "duplicateCheckResult": "Clean",
+      "propertyType": "Primary",
+      "propertyIndex": 1,
+      "isPrimaryProtest": "Yes",
+      "mailingAddress": "1 Existing St",
+      "submitterRole": "Owner",
+      "termsAgreedAt": "2026-04-09T10:00:00.000Z",
+      "idempotencyKey": "seed-idem",
+      "sourceIpHash": "seed-ip",
+      "requestFingerprint": "seed-fingerprint",
+      "selfReportedReferral": "Seed"
+    }
+  ]
+}

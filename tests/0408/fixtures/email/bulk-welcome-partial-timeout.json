@@ -1,0 +1,32 @@
+{
+  "scenario": "email.bulk-welcome-partial-timeout",
+  "seed": "base-client",
+  "scriptProperties": {
+    "BATCH_TIME_BUDGET_MS": "-1"
+  },
+  "prospects": [],
+  "referrers": [
+    {
+      "customerId": "CUST-ET01",
+      "firstName": "Ellie",
+      "lastName": "Timeout",
+      "email": "sshanto785@gmail.com",
+      "referralToken": "ETOKEN01",
+      "referralLink": "https://referrals.example.com/?ref=ETOKEN01",
+      "linkGenerated": true,
+      "welcomeEmailSent": false,
+      "status": "Invited"
+    },
+    {
+      "customerId": "CUST-ET02",
+      "firstName": "Eric",
+      "lastName": "Timeout",
+      "email": "sshanto785@gmail.com",
+      "referralToken": "ETOKEN02",
+      "referralLink": "https://referrals.example.com/?ref=ETOKEN02",
+      "linkGenerated": true,
+      "welcomeEmailSent": false,
+      "status": "Invited"
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "scenario": "submission.follow-up-scheduling",
+  "seed": "base-client",
+  "prospects": [
+    {
+      "submissionId": "SUB-FOLLOWUP1",
+      "receivedAt": "2026-04-04T10:00:00.000Z",
+      "referralToken": "FTOKEN01",
+      "email": "prospect-followup@example.com",
+      "firstName": "Follow",
+      "lastName": "Up",
+      "propertyAddress": "100 Follow St",
+      "status": "Submitted",
+      "confirmationEmailSent": true,
+      "followUp1Sent": false,
+      "followUp2Sent": false
+    }
+  ],
+  "referrers": [
+    {
+      "referralToken": "FTOKEN01",
+      "status": "Active"
+    }
+  ]
+}

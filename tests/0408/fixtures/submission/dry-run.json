@@ -1,0 +1,31 @@
+{
+  "scenario": "submission.dry-run",
+  "client": {
+    "clientId": "client-0408",
+    "clientName": "Sample Realty",
+    "adminEmail": "admin@example.com",
+    "backupAdminEmails": ["backup@example.com"],
+    "approvedLibraryVersion": "1.0.0",
+    "environment": "sandbox",
+    "featureFlags": ["submissions", "referrals", "admin"],
+    "intakeDomain": "intake.example.com"
+  },
+  "sessionEmail": "admin@example.com",
+  "scriptProperties": {
+    "SENDLY_SIGNING_SECRET": "sendly-phase-c-test-secret"
+  },
+  "referrers": [
+    {
+      "customerId": "CUST-001",
+      "firstName": "Ava",
+      "lastName": "Stone",
+      "email": "ava@example.com",
+      "referralToken": "TOKEN1234",
+      "internalSecureId": "SECURE-001",
+      "referralLink": "https://referrals.example.com/?ref=TOKEN1234",
+      "linkGenerated": true,
+      "status": "Active"
+    }
+  ],
+  "prospects": []
+}
